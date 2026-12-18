@@ -1,8 +1,8 @@
 import Lake
 open Lake DSL
 
-require verso from git "https://github.com/leanprover/verso.git" @ "v4.34.0"
-require mathlib from git "https://github.com/leanprover-community/mathlib4.git" @ "v4.34.1"
+require verso from git "https://github.com/leanprover/verso.git" @ "v4.37.0"
+require mathlib from git "https://github.com/leanprover-community/mathlib4.git" @ "v4.37.0"
 
 package CarlesonBlueprint where
   precompileModules := false
