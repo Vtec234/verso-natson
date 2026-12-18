@@ -1,8 +1,8 @@
 import Lake.Util.Version
 
 /-!
-Replaces all occurrences of `$MATHLIB_CONSTANT` in `CarlesonBlueprint/Chapters/Main.lean`
-by constants read from `constant-lists/$TOOLCHAIN.txt`,
+Inserts `import $MOD` headers and `{docstring $NAME}` directives into `CarlesonBlueprint.lean`
+for all constants read from `constant-lists/$TOOLCHAIN.txt`,
 where `$TOOLCHAIN` is the latest version less than or equal to that in `lean-toolchain`
 for which such a file exists.
 
@@ -10,8 +10,7 @@ Usage (from the repository root): `lean --run scripts/InsertConstants.lean`
 -/
 
 def constantListsDir : System.FilePath := "constant-lists" / "leanprover"
-def mainLean : System.FilePath := "CarlesonBlueprint" / "Chapters" / "Main.lean"
-def placeholder : String := "$MATHLIB_CONSTANT"
+def targetLean : System.FilePath := "CarlesonBlueprint.lean"
 
 open Lake
 
@@ -44,18 +43,17 @@ def main : IO UInt32 := do
   let listFile ← findConstantList version
   let lines ← IO.FS.Stream.ofHandle (← IO.FS.Handle.mk listFile .read) |>.lines
   let entries ← Array.toList <$> lines.mapM parseListLine
-  let mainContent ← IO.FS.readFile mainLean
-  let parts := mainContent.splitOn placeholder
-  let occurrences := parts.length - 1
-  unless occurrences == entries.length do
-    throw <| IO.userError <| s!"found {occurrences} occurrences of {placeholder} in {mainLean}, \
-      but {listFile} lists {entries.length} constants" ++
-      if occurrences == 0 then " (constants already inserted?)" else ""
-  -- Replace the `i`-th placeholder by the `i`-th constant name.
-  let mut out := parts.head!
-  for ((_, name), part) in entries.zip parts.tail do
-    out := out ++ name ++ part
-  let imports := String.join <| entries.map fun (mod, _) => s!"import {mod}\n"
-  IO.FS.writeFile mainLean (imports ++ out)
-  IO.println s!"{mainLean}: inserted {entries.length} constants from {listFile}"
+  let content ← IO.FS.readFile targetLean
+  if (content.splitOn "\n{docstring ").length > 1 then
+    throw <| IO.userError s!"{targetLean} already contains `\{docstring ...}` directives (constants already inserted?)"
+  let mut seenMods : Array String := #[]
+  let mut imports := ""
+  for (mod, _) in entries do
+    unless seenMods.contains mod do
+      seenMods := seenMods.push mod
+      imports := imports ++ s!"import {mod}\n"
+  let body := if content.endsWith "\n" then content else content ++ "\n"
+  let directives := String.join <| entries.map fun (_, name) => s!"\n\{docstring {name}}\n"
+  IO.FS.writeFile targetLean (imports ++ body ++ directives)
+  IO.println s!"{targetLean}: inserted {entries.length} constants from {listFile}"
   return 0

@@ -1,7 +1,5 @@
-This is a fork of [ejgallego/verso-carleson](https://github.com/ejgallego/verso-carleson)
-which drops the dependency on the Carleson formalization [fpvandoorn/carleson](https://github.com/fpvandoorn/carleson),
-instead placing pseudorandomly selected theorems from mathlib in the same blueprint graph.
-Used as a real-world example for benchmarking Verso and Verso Blueprint builds.
+This is a benchmark Verso document in the Manual genre.
+It displays 160 pseudorandomly selected theorems from mathlib.
 
 ## Adapting to new toolchains
 

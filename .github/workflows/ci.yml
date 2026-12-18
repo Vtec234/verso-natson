@@ -25,5 +25,5 @@ jobs:
       - name: Build default Lake targets
         uses: leanprover/lean-action@v1
 
-      - name: Build blueprint page
+      - name: Build page
         run: ./scripts/build-page.sh
