@@ -1,5 +1,7 @@
 import Mathlib
 import Lean.Elab.Command
+import Lean.Linter.Deprecated
+import Batteries.Tactic.Alias
 open Lean
 
 /-! Print the 160 theorems in mathlib with minimal hash (see rendezvous hashing). -/
@@ -15,6 +17,9 @@ run_cmd do
   for (n, ci) in env.constants do
     -- Exclude non-theorems and internal theorems.
     if !ci.isTheorem_ || n.isInternalDetail then continue
+    -- Exclude deprecated theorems and aliases.
+    if Linter.isDeprecated env n then continue
+    if (Batteries.Tactic.Alias.aliasExt.find? env n).isSome then continue
     let some imod := env.getModuleIdxFor? n | continue
     let mod := env.header.moduleNames[imod]!
     -- Exclude theorems not in mathlib.
@@ -22,7 +27,6 @@ run_cmd do
     -- Exclude auto-generated theorems by looking for a source range.
     if (← findDeclarationRangesCore? n).isNone then continue
     consts := consts.push (n, mod)
-  -- There are 160 constants in Main.lean.
   let chosen := consts.qsort (fun (a, _) (b, _) => a.hash < b.hash) |>.take 160
   for (n, mod) in chosen do
     IO.println s!"{mod} | {n}"

@@ -1,9 +1,6 @@
 Mathlib.Analysis.Normed.Algebra.Exponential | Commute.exp_right
-Mathlib.Analysis.Normed.Group.Seminorm | AddGroupNorm.add_apply
 Mathlib.Combinatorics.SimpleGraph.Finsubgraph | SimpleGraph.Finsubgraph.coe_sSup
 Mathlib.Analysis.Analytic.Constructions | AnalyticWithinAt.const_smul
-Mathlib.Algebra.Order.Ring.Cone | RingCone.coe_set_mk
-Mathlib.Analysis.Calculus.BumpFunction.SmoothApprox | ContinuousMap.dense_setOf_contDiff
 Mathlib.Analysis.Normed.Group.SemiNormedGrp | SemiNormedGrp₁.hom_mkHom
 Mathlib.Algebra.Homology.ShortComplex.RightHomology | CategoryTheory.ShortComplex.RightHomologyData.ofHasCokernelOfHasKernel_p
 Mathlib.Order.Sigma | Sigma.le_def
@@ -24,7 +21,6 @@ Mathlib.Order.CompleteLattice.Basic | sSup_apply_eq_sSup_image
 Mathlib.Order.Basic | le_iff_eq_or_lt
 Mathlib.RingTheory.AdicCompletion.Basic | AdicCompletion.of_surjective_iff
 Mathlib.Algebra.Homology.ShortComplex.Abelian | CategoryTheory.ShortComplex.HomologyData.ofEpiMonoFactorisation_left
-Mathlib.Order.ScottContinuity | ScottContinuousOn.const
 Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp | MeasureTheory.MemLp.fun_prod
 Mathlib.Data.Finset.Defs | Finset.val_strictMono
 Mathlib.MeasureTheory.VectorMeasure.Decomposition.Lebesgue | MeasureTheory.SignedMeasure.haveLebesgueDecomposition_mk
@@ -75,7 +71,6 @@ Mathlib.CategoryTheory.MorphismProperty.CommaSites | CategoryTheory.MorphismProp
 Mathlib.Analysis.Calculus.ContDiff.Comp | contDiffAt_snd
 Mathlib.Data.List.Permutation | List.permutationsAux_nil
 Mathlib.Algebra.Polynomial.Degree.Support | Polynomial.supp_subset_range
-Mathlib.Algebra.Group.Finsupp | Finsupp.coe_neg
 Mathlib.NumberTheory.Padics.PadicNumbers | Padic.eq_ratNorm
 Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real | MeasureTheory.Measure.exists_innerRegular_eq_of_isCompact
 Mathlib.Algebra.Order.BigOperators.Group.Finset | Finset.sum_le_sum_of_injOn
@@ -105,7 +100,6 @@ Mathlib.Topology.MetricSpace.Isometry | Isometry.preimage_ball
 Mathlib.Algebra.Group.DivInvMonoid | neg_add_rev
 Mathlib.NumberTheory.NumberField.Completion.FinitePlace | NumberField.FinitePlace.hasFiniteMulSupport_int
 Mathlib.CategoryTheory.Limits.Shapes.Images | CategoryTheory.Limits.MonoFactorisation.fac
-Mathlib.Order.Filter.Germ.Basic | Filter.Tendsto.germ_tendsto
 Mathlib.Combinatorics.SimpleGraph.Walk.Traversal | SimpleGraph.Walk.penultimate_mem_dropLast_support
 Mathlib.CategoryTheory.Limits.Preserves.Shapes.Biproducts | CategoryTheory.Functor.inr_biprodComparison'
 Mathlib.Logic.Equiv.Sum | Equiv.sumEmpty_symm_apply
@@ -152,9 +146,15 @@ Mathlib.CategoryTheory.SmallObject.Construction | CategoryTheory.SmallObject.fun
 Mathlib.Order.GaloisConnection.Basic | GaloisConnection.isGreatest_u
 Mathlib.Analysis.Calculus.LogDeriv | logDeriv_congr_nhds
 Mathlib.CategoryTheory.Extensive | CategoryTheory.FinitaryPreExtensive.isIso_sigmaDesc_fst
-Mathlib.Algebra.GroupWithZero.Divisibility | Dvd.dvd.antisymm'
 Mathlib.FieldTheory.PrimitiveElement | Field.FiniteDimensional.of_exists_primitive_element
 Mathlib.Algebra.Order.Group.Pointwise.Interval | Set.preimage_div_const_Ico
-Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving | MeasureTheory.Measure.QuasiMeasurePreserving.ae
 Mathlib.CategoryTheory.Triangulated.Rotate | CategoryTheory.Pretriangulated.rotCompInvRot_hom_app_hom₃
 Mathlib.Algebra.Group.Hom.Defs | MonoidHom.map_exists_left_inv
+Mathlib.CategoryTheory.Triangulated.Basic | CategoryTheory.Iso.inv_hom_id_triangle_hom₃_assoc
+Mathlib.Algebra.Group.Units.Basic | IsAddUnit.neg_add_cancel_right
+Mathlib.Data.Nat.Squarefree | Nat.squarefree_and_prime_pow_iff_prime
+Mathlib.Analysis.Distribution.SchwartzSpace.Basic | SchwartzMap.norm_toLp_le_seminorm
+Mathlib.Data.Finset.Range | Finset.range_val
+Mathlib.LinearAlgebra.Matrix.Symmetrizable | Matrix.IsSymm.isSymmetrizable
+Mathlib.Topology.Algebra.Module.ClosedSubmodule | ClosedSubmodule.mapEquiv_sup_eq
+Mathlib.MeasureTheory.MeasurableSpace.MeasurablyGenerated | Filter.Eventually.exists_measurable_mem_of_smallSets
